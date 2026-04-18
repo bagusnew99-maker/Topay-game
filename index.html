@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Up Game Murah</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+    }
+
+    header {
+      background: #1e293b;
+      padding: 20px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 6px;
+      border: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background: #38bdf8;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    .game-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .game {
+      background: #334155;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .game:hover {
+      background: #475569;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: gray;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  🎮 TOP UP GAME MURAH
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h3>Pilih Game</h3>
+    <div class="game-list">
+      <div class="game" onclick="selectGame('Mobile Legends')">Mobile Legends</div>
+      <div class="game" onclick="selectGame('Free Fire')">Free Fire</div>
+      <div class="game" onclick="selectGame('PUBG Mobile')">PUBG Mobile</div>
+      <div class="game" onclick="selectGame('Genshin Impact')">Genshin Impact</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Form Top Up</h3>
+
+    <label>Game Terpilih</label>
+    <input type="text" id="game" readonly placeholder="Pilih game di atas">
+
+    <label>User ID</label>
+    <input type="text" id="userid" placeholder="Masukkan User ID">
+
+    <label>Pilih Nominal</label>
+    <select id="nominal">
+      <option>10 Diamond</option>
+      <option>50 Diamond</option>
+      <option>100 Diamond</option>
+      <option>500 Diamond</option>
+    </select>
+
+    <button onclick="proses()">Beli Sekarang</button>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Top Up Game Store
+</footer>
+
+<script>
+  function selectGame(nama) {
+    document.getElementById("game").value = nama;
+  }
+
+  function proses() {
+    let game = document.getElementById("game").value;
+    let user = document.getElementById("userid").value;
+    let nominal = document.getElementById("nominal").value;
+
+    if (!game || !user) {
+      alert("Lengkapi data dulu!");
+      return;
+    }
+
+    alert(
+      "Pesanan berhasil!\n\nGame: " + game +
+      "\nUser ID: " + user +
+      "\nNominal: " + nominal +
+      "\n\nSilakan lanjutkan pembayaran."
+    );
+  }
+</script>
+
+</body>
+</html>
